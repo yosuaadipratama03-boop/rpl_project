@@ -1,0 +1,9 @@
+asgiref==3.9.2
+Django==5.1.2
+sqlparse==0.5.3
+tzdata==2025.2
+gunicorn
+whitenoise
+dj-database-url
+psycopg2-binary
+

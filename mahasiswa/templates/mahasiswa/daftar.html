@@ -1,0 +1,223 @@
+{% extends 'mahasiswa/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container">
+  <div class="header">
+    <h2>Daftar Mahasiswa Berprestasi</h2>
+    <a href="{% url 'tambah_mahasiswa' %}" class="btn-tambah">
+      <i class="fas fa-plus"></i> Tambah Mahasiswa
+    </a>
+  </div>
+
+  <div class="table-container">
+    <table class="mahasiswa-table">
+      <thead>
+        <tr>
+          <th>NIM</th>
+          <th>Nama</th>
+          <th>Program Studi</th>
+          <th>Angkatan</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for mhs in mahasiswas %}
+        <tr>
+          <td>{{ mhs.nim }}</td>
+          <td>{{ mhs.nama }}</td>
+          <td>{{ mhs.programstudi }}</td>
+          <td>{{ mhs.angkatan }}</td>
+          <td class="action-cell">
+            <a href="{% url 'edit_mahasiswa' mhs.id %}" class="btn-edit">
+              <i class="fas fa-edit"></i> Edit
+            </a>
+            <a href="{% url 'hapus_mahasiswa' mhs.id %}" class="btn-hapus">
+              <i class="fas fa-trash"></i> Hapus
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="no-data">
+            <i class="fas fa-info-circle"></i> Belum ada data mahasiswa.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1c2c, #2a2e45, #1f4068);
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+
+  h2 {
+    color: #f7f9fb;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Tombol Tambah Mahasiswa */
+  .btn-tambah {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(37, 117, 252, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .btn-tambah:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(106, 17, 203, 0.6);
+  }
+
+  /* Tabel dengan efek glassmorphism */
+  .table-container {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    animation: fadeIn 1s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .mahasiswa-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #f1f1f1;
+  }
+
+  .mahasiswa-table thead {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .mahasiswa-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #9ecbff;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .mahasiswa-table td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mahasiswa-table tbody tr {
+    transition: background 0.3s ease;
+  }
+
+  .mahasiswa-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Tombol edit & hapus */
+  .action-cell {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn-edit, .btn-hapus {
+    padding: 8px 14px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.25s ease;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .btn-edit {
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    box-shadow: 0 2px 8px rgba(0, 114, 255, 0.4);
+  }
+
+  .btn-edit:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 114, 255, 0.6);
+  }
+
+  .btn-hapus {
+    background: linear-gradient(90deg, #ff512f, #dd2476);
+    box-shadow: 0 2px 8px rgba(221, 36, 118, 0.4);
+  }
+
+  .btn-hapus:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(221, 36, 118, 0.6);
+  }
+
+  .no-data {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    padding: 30px !important;
+    font-style: italic;
+  }
+
+  @media (max-width: 768px) {
+    .header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .action-cell {
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn-edit,
+    .btn-hapus {
+      font-size: 13px;
+      padding: 7px 10px;
+    }
+  }
+</style>
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+{% endblock %}

@@ -1,0 +1,196 @@
+{% extends 'mahasiswa/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="form-wrapper">
+  <div class="form-card">
+    <div class="form-header">
+      <h2><i class="fas fa-user-plus"></i> Tambah Mahasiswa</h2>
+      <p>Isi data dengan benar untuk menambahkan mahasiswa baru ke sistem</p>
+    </div>
+
+    <form method="post" class="mahasiswa-form">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="nim"><i class="fas fa-id-card"></i> NIM</label>
+        <input type="text" id="nim" name="nim" required placeholder="Masukkan NIM mahasiswa">
+      </div>
+
+      <div class="form-group">
+        <label for="nama"><i class="fas fa-user"></i> Nama Lengkap</label>
+        <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap mahasiswa">
+      </div>
+
+      <div class="form-group">
+        <label for="programstudi"><i class="fas fa-graduation-cap"></i> Program Studi</label>
+        <input type="text" id="programstudi" name="programstudi" required placeholder="Masukkan program studi">
+      </div>
+
+      <div class="form-group">
+        <label for="angkatan"><i class="fas fa-calendar-alt"></i> Angkatan</label>
+        <input type="text" id="angkatan" name="angkatan" required placeholder="Contoh: 2023"
+               pattern="[0-9]{4}" title="Masukkan tahun angkatan (4 digit)">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-save"></i> Simpan Data
+        </button>
+        <a href="{% url 'daftar_mahasiswa' %}" class="btn-back">
+          <i class="fas fa-arrow-left"></i> Kembali
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  /* Latar belakang elegan dengan animasi gradasi */
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #1a1c2c, #2a2e45, #1f4068);
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .form-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 92vh;
+    padding: 20px;
+  }
+
+  .form-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    border-radius: 20px;
+    padding: 40px 45px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    max-width: 500px;
+    width: 100%;
+    animation: fadeIn 0.8s ease;
+  }
+
+  .form-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 15px;
+  }
+
+  .form-header h2 {
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  }
+
+  .form-header p {
+    font-size: 14px;
+    color: rgba(230, 230, 230, 0.8);
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #a8c5ff;
+  }
+
+  .form-group input {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+
+  .form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .form-group input:focus {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 12px rgba(106, 17, 203, 0.5);
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+  }
+
+  .btn-submit, .btn-back {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  .btn-submit {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: white;
+    box-shadow: 0 4px 15px rgba(37, 117, 252, 0.4);
+  }
+
+  .btn-submit:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(37, 117, 252, 0.6);
+  }
+
+  .btn-back {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .btn-back:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.05);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .form-card {
+      padding: 25px 20px;
+    }
+    .form-header h2 {
+      font-size: 1.4rem;
+    }
+  }
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+{% endblock %}
